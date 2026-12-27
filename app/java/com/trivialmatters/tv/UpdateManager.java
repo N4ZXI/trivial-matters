@@ -104,7 +104,8 @@ class UpdateManager {
 
     void runCheck() {
         try {
-            String body = httpGetText(VERSION_URL, 15000);
+            // The timestamp skips the content network cache, so a fresh push is seen at once.
+            String body = httpGetText(VERSION_URL + "?t=" + System.currentTimeMillis(), 15000);
             JSONObject o = new JSONObject(body);
             int code = o.optInt("versionCode", 0);
             String name = o.optString("versionName", "");
@@ -141,7 +142,7 @@ class UpdateManager {
         }
         busy = true;
         targetVersion = versionCode;
-        targetUrl = (versionCode == latestCode && latestUrl != null) ? latestUrl : (APK_BASE + DEFAULT_APK);
+        targetUrl = ((versionCode == latestCode && latestUrl != null) ? latestUrl : (APK_BASE + DEFAULT_APK)) + "?t=" + System.currentTimeMillis();
         if (!canInstall()) {
             waitingForPermission = true;
             event("permission", null);
