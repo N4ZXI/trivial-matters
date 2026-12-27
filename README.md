@@ -12,6 +12,12 @@ Android TV / Google TV devices). It plays like Samsung's "The Six": six question
 - **Self-update from GitHub:** at startup the app reads `version.json` from this repo. When a newer
   version exists, it downloads the new APK, checks it, opens the Android install dialog, and starts
   again on the new version after the install.
+- **"Used on N systems!" counter:** shown on the splash screen (and under the date on the title
+  screen). Each installation adds 1 once, the first time the app starts, then shows the total.
+  The number lives in the free public counter `n4zxi-trivial-matters/systems` at
+  `abacus.jasoncameron.dev` (no account or key). No device data is sent; the app only asks for the
+  number. If the counter cannot be reached, the last known number is shown; if there is none, the
+  line stays empty. A reinstall or "clear app data" counts the system again.
 - Controls: **D-pad** = pick the answer shown up / down / left / right (press the arrow, it answers at once).
   **OK (center click)** on the question = pause menu (Continue / Quit to Menu). **Back** = pause.
 

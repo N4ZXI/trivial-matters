@@ -58,6 +58,7 @@ b{ color:var(--gold); }
   display:block; height:100%; width:8%; border-radius:1rem;
   background:linear-gradient(90deg,#4cc9f0,#ffd23f,#ff4d9d); transition:width .4s ease;
 }
+.splash-systems{ margin-top:1.6rem; min-height:1.8rem; font-size:1.35rem; letter-spacing:.08em; color:rgba(255,255,255,.72); }
 
 /* ---------- title ---------- */
 .title-kicker{
@@ -86,6 +87,7 @@ b{ color:var(--gold); }
 @keyframes logoFloat{ from{ transform:translateY(-.3rem) scale(1); } to{ transform:translateY(.4rem) scale(1.03); } }
 .title-sub{ margin-top:1.6rem; font-size:1.55rem; color:rgba(255,255,255,.86); letter-spacing:.06em; }
 .title-date{ margin-top:.9rem; font-size:1.25rem; color:#9fd8ff; letter-spacing:.18em; font-weight:700; }
+.title-systems{ margin-top:.7rem; min-height:1.5rem; font-size:1.2rem; letter-spacing:.08em; color:rgba(255,255,255,.65); }
 .press-ok{
   margin-top:2.4rem; font-size:2.1rem; font-weight:900; letter-spacing:.16em;
   padding:.95rem 3rem; border-radius:5rem; border:.2rem solid rgba(255,210,63,.8);

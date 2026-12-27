@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.7.0",
+  "versionCode": 8,
+  "versionName": "1.8.0",
   "apk": "dist/TrivialMatters.apk",
-  "notes": "Self-update: asks once for install and display-over permissions, then the game comes back to the screen by itself after each update."
+  "notes": "New: the splash screen shows how many systems use Trivial Matters (\"Used on N systems!\")."
 }

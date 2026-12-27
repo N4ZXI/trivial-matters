@@ -918,6 +918,22 @@
     el.className = 'score-float go';
   }
 
+  // ------------------------------------------------------------------ "Used on N systems!" counter
+  function requestSystemsCount() {
+    try {
+      if (window.AndroidBridge && window.AndroidBridge.systemsCount) window.AndroidBridge.systemsCount();
+    } catch (e) { log('systems count: ' + e); }
+  }
+
+  function setSystemsCount(n) {
+    n = Number(n) || 0;
+    if (n <= 0) return;
+    var txt = 'Used on ' + n.toLocaleString('en-US') + ' ' + (n === 1 ? 'system' : 'systems') + '!';
+    var a = $('splash-systems'), b = $('title-systems');
+    if (a) a.textContent = txt;
+    if (b) b.textContent = txt;
+  }
+
   // ------------------------------------------------------------------ self-update from GitHub
   var UPD = { available: false, versionCode: 0, versionName: '', current: 0, canRetry: false, wasOn: null };
 
@@ -1062,6 +1078,7 @@
   function boot() {
     showScreen('loading');
     setLoad('Contacting GitHub for categories...', 0.08);
+    requestSystemsCount();
     loadCategories().then(function (d) {
       S.categories = d.categories;
       buildCategoryGrid();
@@ -1084,6 +1101,7 @@
   window.TM = {
     key: function (k) { try { onKey(k); } catch (e) { log('key error: ' + (e && e.stack ? e.stack : e)); } },
     onUpdateEvent: onUpdateEvent,
+    onSystemsCount: setSystemsCount,
     unlockAudio: function () { Sound.unlock(); },
     audioState: function () { return Sound.state(); },
     _debug: { state: S, buildQuestions: buildQuestions, dayOfYear: dayOfYear, answer: answer, openPause: openPause, onKey: onKey }

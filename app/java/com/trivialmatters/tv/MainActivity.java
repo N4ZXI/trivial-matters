@@ -24,12 +24,14 @@ public class MainActivity extends Activity implements Runnable {
     private static final String START_URL = "file:///android_asset/www/index.html";
     private WebView web;
     private UpdateManager update;
+    private SystemsCounter counter;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface", "JavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         update = new UpdateManager(this);
+        counter = new SystemsCounter(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -169,6 +171,10 @@ public class MainActivity extends Activity implements Runnable {
 
     UpdateManager getUpdateManager() {
         return update;
+    }
+
+    SystemsCounter getSystemsCounter() {
+        return counter;
     }
 
     @Override

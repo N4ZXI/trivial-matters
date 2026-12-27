@@ -32,6 +32,11 @@ class JsBridge {
     }
 
     @JavascriptInterface
+    public void systemsCount() {
+        activity.getSystemsCounter().start();
+    }
+
+    @JavascriptInterface
     public void checkForUpdate() {
         activity.getUpdateManager().checkForUpdate();
     }
