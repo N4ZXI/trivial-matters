@@ -9,6 +9,9 @@ Android TV / Google TV devices). It plays like Samsung's "The Six": six question
 - The six questions for a day are picked with a **seed based on the day of the year**, so the same six
   questions come back all day, every time you play. A new day gives a new set.
 - Up to **4 players** (default 1). Every player gets their own six questions, taken from the same daily seed (player 1 uses items 0-5 of the seeded shuffle, player 2 uses 6-11, player 3 uses 12-17, player 4 uses 18-23), then a final scoreboard.
+- **Self-update from GitHub:** at startup the app reads `version.json` from this repo. When a newer
+  version exists, it downloads the new APK, checks it, opens the Android install dialog, and starts
+  again on the new version after the install.
 - Controls: **D-pad** = pick the answer shown up / down / left / right (press the arrow, it answers at once).
   **OK (center click)** on the question = pause menu (Continue / Quit to Menu). **Back** = pause.
 
@@ -49,6 +52,33 @@ players in one game see the same question. The title screen shows the current se
 
 To add a category: add its `<id>.json` (1,000 items), add an entry to the `CATEGORIES` list in
 `scripts/build-data.mjs`, run `node scripts/build-data.mjs --validate`, rebuild, and push.
+
+## Self-update (releasing a new version)
+
+The repo root holds `version.json`:
+
+```json
+{"versionCode": 2, "versionName": "1.2.0", "apk": "dist/TrivialMatters.apk", "notes": "..."}
+```
+
+At startup the app reads `version.json` and compares `versionCode` with its own version code.
+If the file has a higher `versionCode`, the app:
+
+1. shows the update screen and checks for the "install unknown apps" permission (first time only: it
+   opens the TV settings page; press Back when it is switched on),
+2. downloads `apk` (path on GitHub) and shows the progress,
+3. checks the download: same package name, higher version code, same signing key,
+4. opens the Android install dialog. Accept it with the remote.
+5. After the install, Android starts Trivial Matters again (`MY_PACKAGE_REPLACED`), so the new version
+   comes up fresh from the title screen.
+
+To release an update:
+
+1. Raise `versionCode` (and `versionName`) in `version.json`.
+2. Run `./build.sh`: the build takes the version from `version.json`.
+3. Commit the code, `version.json` and `dist/TrivialMatters.apk`, then push to GitHub.
+
+Keep `keystore/trivialmatters.jks`: the app only accepts an update signed with the same key.
 
 ## Build
 

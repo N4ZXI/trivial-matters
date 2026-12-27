@@ -918,6 +918,94 @@
     el.className = 'score-float go';
   }
 
+  // ------------------------------------------------------------------ self-update from GitHub
+  var UPD = { available: false, versionCode: 0, versionName: '', current: 0, canRetry: false, wasOn: null };
+
+  function checkForUpdate() {
+    try {
+      if (window.AndroidBridge && window.AndroidBridge.checkForUpdate) window.AndroidBridge.checkForUpdate();
+    } catch (e) { log('update check: ' + e); }
+  }
+
+  function versionLabel() {
+    return 'VERSION ' + (UPD.versionName || UPD.versionCode) + '  \u2022  YOU HAVE ' + UPD.current;
+  }
+
+  function updShow(status, frac, hint, retry) {
+    $('upd-ver').textContent = versionLabel();
+    $('upd-status').textContent = status || '';
+    var f = $('upd-fill');
+    if (frac < 0) { f.classList.add('indet'); f.style.width = ''; }
+    else { f.classList.remove('indet'); f.style.width = Math.max(0, Math.min(100, frac)) + '%'; }
+    $('upd-hint').textContent = hint || '';
+    UPD.canRetry = !!retry;
+  }
+
+  function startUpdateDownload() {
+    UPD.canRetry = false;
+    updShow('Starting download from GitHub...', 0, 'Trivial Matters updates itself, then restarts.', false);
+    try {
+      if (!window.AndroidBridge || !window.AndroidBridge.downloadUpdate) throw new Error('Updater is not available on this device.');
+      window.AndroidBridge.downloadUpdate(String(UPD.versionCode));
+    } catch (e) {
+      updShow('Update failed: ' + (e && e.message ? e.message : e), 0, 'Press OK to try again  \u2022  BACK to skip for now', true);
+    }
+  }
+
+  function stopGameForUpdate() {
+    clearTimers();
+    cancelAnimationFrame(S.raf);
+    S.live = false;
+    S.answered = false;
+    S.current = null;
+  }
+
+  function onUpdateEvent(ev) {
+    try { if (typeof ev === 'string') ev = JSON.parse(ev); } catch (e) { return; }
+    if (!ev || !ev.type) return;
+    var onUpd = S.screen === 'update';
+    switch (ev.type) {
+      case 'available':
+        if (UPD.available) return;
+        UPD.available = true;
+        UPD.versionCode = ev.versionCode;
+        UPD.versionName = ev.versionName || '';
+        UPD.current = ev.current || 0;
+        log('update available: ' + ev.current + ' -> ' + ev.versionCode + ' (' + ev.versionName + ')');
+        stopGameForUpdate();
+        showScreen('update');
+        Sound.play('select');
+        startUpdateDownload();
+        break;
+      case 'uptodate':
+        log('up to date (versionCode ' + ev.current + ')');
+        break;
+      case 'permission':
+        if (onUpd) updShow('Allow installs from Trivial Matters in Settings, then press BACK.', 0, 'The download starts by itself when you come back.', false);
+        break;
+      case 'progress':
+        if (!onUpd) return;
+        if (typeof ev.percent === 'number' && ev.percent >= 0) updShow('Downloading ' + ev.percent + '%', ev.percent, 'Trivial Matters updates itself, then restarts.', false);
+        else updShow('Downloading...', -1, 'Trivial Matters updates itself, then restarts.', false);
+        break;
+      case 'verifying':
+        if (onUpd) updShow('Checking the download...', 100, '', false);
+        break;
+      case 'installing':
+        if (onUpd) updShow('INSTALLING - choose Install on the next screen', 100, 'The game restarts by itself when the install is done.', false);
+        break;
+      case 'install_failed':
+        if (onUpd) updShow('Update not installed: ' + (ev.message || ''), 0, 'Press OK to try again  \u2022  BACK to skip for now', true);
+        break;
+      case 'error':
+        if (onUpd) updShow(ev.message || 'Update failed', 0, 'Press OK to try again  \u2022  BACK to skip for now', true);
+        else log('update error: ' + (ev.message || ''));
+        break;
+      default:
+        break;
+    }
+  }
+
   // ------------------------------------------------------------------ input routing
   function onQuizKey(k) {
     if (k === 'ok' || k === 'back') { openPause(); return; }
@@ -953,7 +1041,11 @@
         if (k === 'ok' || k === 'back') { Sound.play('select'); nextPlayer(); }
         return;
       case 'final':
-        if (k === 'ok') { Sound.play('select'); updateTitleDate(); showScreen('title'); }
+        if (k === 'ok') { Sound.play('select'); updateTitleDate(); showScreen('title'); checkForUpdate(); }
+        return;
+      case 'update':
+        if (k === 'ok' && UPD.canRetry) { Sound.play('select'); startUpdateDownload(); }
+        else if (k === 'back' && UPD.canRetry) { Sound.play('back'); UPD.available = false; updateTitleDate(); showScreen('title'); }
         return;
       case 'error':
         if (k === 'ok') { Sound.play('select'); var r = S.retry; S.retry = null; (r || boot)(); }
@@ -974,6 +1066,7 @@
       updateTitleDate();
       showScreen('title');
       log('ready: ' + S.categories.length + ' categories, day ' + dayOfYear());
+      checkForUpdate();
     }).catch(function (err) {
       showError('Could not load the question bank from GitHub.', err);
     });
@@ -988,6 +1081,7 @@
 
   window.TM = {
     key: function (k) { try { onKey(k); } catch (e) { log('key error: ' + (e && e.stack ? e.stack : e)); } },
+    onUpdateEvent: onUpdateEvent,
     unlockAudio: function () { Sound.unlock(); },
     audioState: function () { return Sound.state(); },
     _debug: { state: S, buildQuestions: buildQuestions, dayOfYear: dayOfYear, answer: answer, openPause: openPause, onKey: onKey }

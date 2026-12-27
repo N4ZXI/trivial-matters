@@ -16,8 +16,14 @@ DIST="$ROOT/dist"
 KS_DIR="$ROOT/keystore"
 KS="$KS_DIR/trivialmatters.jks"
 KS_PASS="trivialmatters"
+# Version comes from env vars, else from version.json (the same file the app checks for self-updates).
+if [ -f "$ROOT/version.json" ] && command -v node >/dev/null 2>&1; then
+  VERSION_CODE="${VERSION_CODE:-$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).versionCode||1))' "$ROOT/version.json")}"
+  VERSION_NAME="${VERSION_NAME:-$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).versionName||"1.0.0"))' "$ROOT/version.json")}"
+fi
 VERSION_CODE="${VERSION_CODE:-1}"
 VERSION_NAME="${VERSION_NAME:-1.0.0}"
+echo "==> version $VERSION_NAME ($VERSION_CODE)"
 
 if [ ! -x "$BT/aapt2" ]; then echo "aapt2 not found in $BT (set ANDROID_SDK)"; exit 1; fi
 if [ ! -f "$PLATFORM" ]; then echo "android.jar not found at $PLATFORM (set ANDROID_SDK)"; exit 1; fi
