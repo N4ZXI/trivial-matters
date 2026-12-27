@@ -69,7 +69,9 @@ If the file has a higher `versionCode`, the app:
    - **Install unknown apps** (always needed so the app can install its own update),
    - **Display over other apps** (lets the game come back to the screen by itself after the update;
      if it is not switched on, the update still installs and a notification "Trivial Matters updated"
-     appears instead),
+     appears instead). Trivial Matters is in the list because its manifest declares
+     `SYSTEM_ALERT_WINDOW` (it draws no overlay). If the list does not show it right after an
+     install, close and reopen the settings screen.
 2. downloads `apk` (path on GitHub) and shows the progress,
 3. checks the download: same package name, higher version code, same signing key,
 4. opens the Android install dialog. Accept it with the remote.
