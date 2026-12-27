@@ -2,6 +2,7 @@ package com.trivialmatters.tv;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -146,6 +147,13 @@ public class MainActivity extends Activity implements Runnable {
             web.onResume();
         }
         goImmersive();
+        try {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.cancel(PackageReplacedReceiver.NOTIFICATION_ID);
+            }
+        } catch (Exception ignored) {
+        }
         if (update != null) {
             String[] res = InstallResultReceiver.consume(this);
             if (res != null) {
