@@ -981,7 +981,9 @@
         log('up to date (versionCode ' + ev.current + ')');
         break;
       case 'permission':
-        if (onUpd) updShow('Allow installs from Trivial Matters in Settings, then press BACK.', 0, 'The download starts by itself when you come back.', false);
+        if (!onUpd) return;
+        if (ev.message === 'overlay') updShow('Turn on "Allow display over other apps" for Trivial Matters, then press BACK.', 0, 'This lets the game come back to the screen by itself after the update.', false);
+        else updShow('Allow installs from Trivial Matters in Settings, then press BACK.', 0, 'The download starts by itself when you come back.', false);
         break;
       case 'progress':
         if (!onUpd) return;

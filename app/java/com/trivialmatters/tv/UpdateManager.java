@@ -47,6 +47,7 @@ class UpdateManager {
     private volatile int targetVersion = 0;
     private volatile String targetUrl = null;
     private volatile boolean waitingForPermission = false;
+    private volatile boolean askedOverlay = false;
     private volatile int latestCode = 0;
     private volatile String latestUrl = null;
 
@@ -143,13 +144,47 @@ class UpdateManager {
         busy = true;
         targetVersion = versionCode;
         targetUrl = ((versionCode == latestCode && latestUrl != null) ? latestUrl : (APK_BASE + DEFAULT_APK)) + "?t=" + System.currentTimeMillis();
-        if (!canInstall()) {
-            waitingForPermission = true;
-            event("permission", null);
-            openInstallPermissionSettings();
+        askedOverlay = false;
+        if (!ensurePermissions()) {
             return;
         }
         launchDownload();
+    }
+
+    /**
+     * "Install unknown apps" is required. On Android 6+ the "display over other apps" permission
+     * lets the game come back to the screen by itself after the update; it is asked once: when the
+     * user returns without turning it on, the update goes on anyway (the notification is the fallback).
+     */
+    private boolean ensurePermissions() {
+        if (!canInstall()) {
+            waitingForPermission = true;
+            event("permission", "install");
+            openInstallPermissionSettings();
+            return false;
+        }
+        if (!askedOverlay && Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(activity)) {
+            askedOverlay = true;
+            waitingForPermission = true;
+            event("permission", "overlay");
+            if (openOverlaySettings()) {
+                return false;
+            }
+        }
+        waitingForPermission = false;
+        return true;
+    }
+
+    private boolean openOverlaySettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + activity.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(i);
+            return true;
+        } catch (Exception e) {
+            Log.w(MainActivity.TAG, "overlay settings not available: " + e);
+            return false;
+        }
     }
 
     private void openInstallPermissionSettings() {
@@ -172,8 +207,7 @@ class UpdateManager {
 
     /** Called from MainActivity.onResume: continue the update after the permission screen. */
     void onResume() {
-        if (waitingForPermission && canInstall()) {
-            waitingForPermission = false;
+        if (waitingForPermission && ensurePermissions()) {
             launchDownload();
         }
     }

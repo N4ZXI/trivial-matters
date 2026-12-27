@@ -64,13 +64,21 @@ The repo root holds `version.json`:
 At startup the app reads `version.json` and compares `versionCode` with its own version code.
 If the file has a higher `versionCode`, the app:
 
-1. shows the update screen and checks for the "install unknown apps" permission (first time only: it
-   opens the TV settings page; press Back when it is switched on),
+1. shows the update screen and asks for two one-time permissions (each opens the TV settings page;
+   press Back when it is switched on):
+   - **Install unknown apps** (always needed so the app can install its own update),
+   - **Display over other apps** (lets the game come back to the screen by itself after the update;
+     if it is not switched on, the update still installs and a notification "Trivial Matters updated"
+     appears instead),
 2. downloads `apk` (path on GitHub) and shows the progress,
 3. checks the download: same package name, higher version code, same signing key,
 4. opens the Android install dialog. Accept it with the remote.
 5. After the install, Android starts Trivial Matters again (`MY_PACKAGE_REPLACED`), so the new version
    comes up fresh from the title screen.
+
+Notes: GitHub's content network can serve a cached `version.json` for up to ~5 minutes after a push;
+if the app reports that the download is not newer, try again a minute later. The installation itself
+always needs one confirmation with the remote (Android does not allow silent self-installs for normal apps).
 
 To release an update:
 
