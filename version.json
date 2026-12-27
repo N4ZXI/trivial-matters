@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.6.0",
+  "versionCode": 7,
+  "versionName": "1.7.0",
   "apk": "dist/TrivialMatters.apk",
-  "notes": "Trivial Matters now appears in the TV's 'Allow display over other apps' list, so it can come back to the screen by itself after an update."
+  "notes": "Self-update: asks once for install and display-over permissions, then the game comes back to the screen by itself after each update."
 }
