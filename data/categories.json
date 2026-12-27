@@ -1,0 +1,82 @@
+{
+  "title": "Trivial Matters",
+  "version": 1,
+  "questionsPerGame": 6,
+  "secondsPerQuestion": 20,
+  "updated": "2026-12-27",
+  "categories": [
+    {
+      "id": "music-60s",
+      "name": "60's Music",
+      "icon": "🎸",
+      "color": "#ff6b6b",
+      "tagline": "Rock, Motown & the British Invasion",
+      "file": "music-60s.json"
+    },
+    {
+      "id": "music-70s",
+      "name": "70's Music",
+      "icon": "🕺",
+      "color": "#ffa94d",
+      "tagline": "Disco, classic rock & punk",
+      "file": "music-70s.json"
+    },
+    {
+      "id": "music-80s",
+      "name": "80's Music",
+      "icon": "🎹",
+      "color": "#c77dff",
+      "tagline": "New wave, synth-pop & hair metal",
+      "file": "music-80s.json"
+    },
+    {
+      "id": "music-90s",
+      "name": "90's Music",
+      "icon": "💿",
+      "color": "#4dabf7",
+      "tagline": "Grunge, hip-hop & boy bands",
+      "file": "music-90s.json"
+    },
+    {
+      "id": "genx-tv",
+      "name": "Gen-X TV Shows",
+      "icon": "📺",
+      "color": "#38d9a9",
+      "tagline": "Sitcoms, cartoons & prime time",
+      "file": "genx-tv.json"
+    },
+    {
+      "id": "politics",
+      "name": "Politics",
+      "icon": "🏛️",
+      "color": "#91a7ff",
+      "tagline": "Civics, leaders & history",
+      "file": "politics.json"
+    },
+    {
+      "id": "strange-words",
+      "name": "Strange English Words",
+      "icon": "🔤",
+      "color": "#ffe066",
+      "tagline": "Obscure words & weird meanings",
+      "file": "strange-words.json"
+    },
+    {
+      "id": "random",
+      "name": "Random",
+      "icon": "🎲",
+      "color": "#ff6bd6",
+      "tagline": "Six from every category",
+      "file": null,
+      "mixOf": [
+        "music-60s",
+        "music-70s",
+        "music-80s",
+        "music-90s",
+        "genx-tv",
+        "politics",
+        "strange-words"
+      ]
+    }
+  ]
+}

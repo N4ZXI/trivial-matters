@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Trivial Matters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<main id="app">
+
+  <!-- LOADING -->
+  <section id="scr-loading" class="screen active">
+    <div class="load-logo">TRIVIAL <span>MATTERS</span></div>
+    <div class="spinner"></div>
+    <div id="load-msg" class="load-msg">Connecting to the question bank...</div>
+    <div class="load-bar"><i id="load-fill"></i></div>
+  </section>
+
+  <!-- TITLE -->
+  <section id="scr-title" class="screen">
+    <div class="title-kicker">THE DAILY SIX</div>
+    <h1 class="logo"><span class="l1">TRIVIAL</span><span class="l2">MATTERS</span></h1>
+    <div class="title-sub">6 questions &bull; 20 seconds each &bull; Same six questions all day</div>
+    <div id="title-date" class="title-date"></div>
+    <div class="press-ok blink">PRESS <b>OK</b> TO PLAY</div>
+    <div class="title-foot">D-PAD: answer &amp; move &nbsp;&bull;&nbsp; OK: select / pause &nbsp;&bull;&nbsp; BACK: pause</div>
+  </section>
+
+  <!-- PLAYERS -->
+  <section id="scr-players" class="screen">
+    <div class="scr-title">HOW MANY PLAYERS?</div>
+    <div class="scr-sub">Up to four players share the TV. Everyone gets the same six questions.</div>
+    <div class="tiles" id="player-tiles"></div>
+    <div class="hint"><b>&#9664; &#9654;</b> change number &nbsp;&bull;&nbsp; <b>OK</b> continue &nbsp;&bull;&nbsp; <b>BACK</b> menu</div>
+  </section>
+
+  <!-- CATEGORY -->
+  <section id="scr-category" class="screen">
+    <div class="scr-title">CHOOSE A CATEGORY</div>
+    <div class="scr-sub">Questions come live from GitHub &bull; the daily seed picks the same six for everyone</div>
+    <div id="cat-grid"></div>
+    <div class="hint"><b>D-PAD</b> move &nbsp;&bull;&nbsp; <b>OK</b> play &nbsp;&bull;&nbsp; <b>BACK</b> players</div>
+  </section>
+
+  <!-- READY -->
+  <section id="scr-ready" class="screen">
+    <div class="ready-player" id="ready-player">PLAYER 1</div>
+    <div class="ready-title" id="ready-title">GET READY</div>
+    <div class="ready-count" id="ready-count">3</div>
+    <div class="ready-cat" id="ready-cat"></div>
+    <div class="ready-sub" id="ready-sub"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="scr-quiz" class="screen">
+    <header class="hud">
+      <div class="hud-left"><span class="chip" id="hud-player">PLAYER 1</span><span class="hud-cat" id="hud-cat"></span></div>
+      <div class="hud-mid" id="hud-progress">QUESTION 1 OF 6</div>
+      <div class="hud-right">SCORE <b id="hud-score">0</b></div>
+    </header>
+    <div id="quiz-stage" class="stage">
+      <div class="ans ans-up" id="ans-up"><div class="ans-in"><span class="ans-arrow">&#9650;</span><span class="ans-text"></span></div></div>
+      <div class="ans ans-down" id="ans-down"><div class="ans-in"><span class="ans-arrow">&#9660;</span><span class="ans-text"></span></div></div>
+      <div class="ans ans-left" id="ans-left"><div class="ans-in"><span class="ans-arrow">&#9664;</span><span class="ans-text"></span></div></div>
+      <div class="ans ans-right" id="ans-right"><div class="ans-in"><span class="ans-arrow">&#9654;</span><span class="ans-text"></span></div></div>
+      <div class="qcard" id="qcard">
+        <div class="timer" id="timer">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"></circle><circle class="ring-fg" id="ring" cx="60" cy="60" r="52"></circle></svg>
+          <div class="timer-num" id="timer-num">20</div>
+        </div>
+        <div class="q-meta"><span id="q-cat"></span><span id="q-num">Q1</span></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="q-hint">OK: PAUSE &nbsp;&bull;&nbsp; PRESS THE ARROW THAT MATCHES YOUR ANSWER</div>
+        <div class="feedback" id="feedback"><div class="fb-word" id="fb-word"></div><div class="fb-sub" id="fb-sub"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUND SUMMARY -->
+  <section id="scr-summary" class="screen">
+    <div class="sum-player" id="sum-player">PLAYER 1</div>
+    <div class="sum-title">ROUND COMPLETE</div>
+    <div class="sum-score"><span id="sum-score">0</span><small>POINTS</small></div>
+    <div class="sum-marks" id="sum-marks"></div>
+    <div class="sum-next" id="sum-next">PRESS OK TO CONTINUE</div>
+  </section>
+
+  <!-- FINAL SCORES -->
+  <section id="scr-final" class="screen">
+    <div class="final-title">FINAL SCORES</div>
+    <div class="final-winner" id="final-winner"></div>
+    <div class="board" id="board"></div>
+    <div class="final-foot"><b>OK</b>: main menu &nbsp;&bull;&nbsp; The same six questions return all day &mdash; try another category</div>
+  </section>
+
+  <!-- ERROR -->
+  <section id="scr-error" class="screen">
+    <div class="err-title">QUESTION BANK UNREACHABLE</div>
+    <div class="err-msg" id="err-msg">Could not reach GitHub.</div>
+    <div class="err-detail" id="err-detail"></div>
+    <div class="press-ok blink">PRESS <b>OK</b> TO RETRY</div>
+  </section>
+
+</main>
+
+<div id="score-float" class="score-float"></div>
+<div id="fx-vignette" class="fx-vignette"></div>
+<div id="fx-flash" class="fx-flash"></div>
+<div id="fx-particles" class="fx-particles"></div>
+
+<div id="pause" class="overlay">
+  <div class="pause-box">
+    <div class="pause-title">PAUSED</div>
+    <div class="pause-sub" id="pause-sub"></div>
+    <div class="pause-opt" id="pause-0">CONTINUE</div>
+    <div class="pause-opt" id="pause-1">QUIT TO MENU</div>
+    <div class="pause-hint">D-PAD up/down to choose &nbsp;&bull;&nbsp; OK to select</div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

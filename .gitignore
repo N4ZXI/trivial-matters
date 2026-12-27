@@ -1,0 +1,5 @@
+build/
+keystore/
+data/parts/
+app/assets/www/data/
+*.log
