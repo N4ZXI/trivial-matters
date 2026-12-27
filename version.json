@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.4.0",
+  "versionCode": 5,
+  "versionName": "1.5.0",
   "apk": "dist/TrivialMatters.apk",
   "notes": "Self-update: asks once for install and display-over permissions, then the game comes back to the screen by itself after each update."
 }
