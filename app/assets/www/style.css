@@ -246,10 +246,10 @@ b{ color:var(--gold); }
 
 /* ---------- answer cards (up / down / left / right) ---------- */
 .ans{ position:absolute; opacity:0; }
-.ans-up{ left:50%; top:8rem; width:44rem; height:7.6rem; transform:translateX(-50%); }
-.ans-down{ left:50%; bottom:1.4rem; width:44rem; height:7.6rem; transform:translateX(-50%); }
-.ans-left{ left:1.8rem; top:50%; width:calc(50% - 25.8rem); height:11rem; transform:translateY(-50%); }
-.ans-right{ right:1.8rem; top:50%; width:calc(50% - 25.8rem); height:11rem; transform:translateY(-50%); }
+.ans-up{ left:50%; top:8rem; width:44rem; height:9.4rem; transform:translateX(-50%); }
+.ans-down{ left:50%; bottom:1.4rem; width:44rem; height:9.4rem; transform:translateX(-50%); }
+.ans-left{ left:1.8rem; top:50%; width:calc(50% - 25.8rem); height:12.5rem; transform:translateY(-50%); }
+.ans-right{ right:1.8rem; top:50%; width:calc(50% - 25.8rem); height:12.5rem; transform:translateY(-50%); }
 .ans-in{
   width:100%; height:100%; border-radius:1.5rem; padding:.7rem 1.2rem;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem;
@@ -257,13 +257,15 @@ b{ color:var(--gold); }
   border:.2rem solid rgba(255,255,255,.22); box-shadow:0 .8rem 2.4rem rgba(0,0,0,.45);
   font-weight:800; line-height:1.18; text-align:center;
 }
-.ans-up .ans-in{ font-size:2rem; }
-.ans-down .ans-in{ flex-direction:column-reverse; font-size:2rem; }
-.ans-left .ans-in, .ans-right .ans-in{ font-size:1.7rem; gap:.35rem; }
-.ans-right .ans-in{ flex-direction:row-reverse; }
+/* Same font size as the question (.q-text). The arrow sits on the edge closest to the question card. */
+.ans .ans-in{ font-size:2.4rem; padding:.6rem 1.4rem; gap:.25rem; }
+.ans-up .ans-in{ flex-direction:column-reverse; }      /* text on top, arrow on bottom edge */
+.ans-down .ans-in{ flex-direction:column; }            /* arrow on top edge, text below */
+.ans-left .ans-in{ flex-direction:row-reverse; }       /* text on left, arrow on right edge */
+.ans-right .ans-in{ flex-direction:row; }              /* arrow on left edge, text on right */
 .ans-arrow{ font-size:1.5rem; color:var(--gold); text-shadow:0 0 1rem rgba(255,210,63,.8); flex:none; line-height:1; }
-.ans-right .ans-arrow{ transform:rotate(180deg); }
-.ans-text{ max-width:100%; }
+/* Text fills the remaining space, so the arrow is pinned to the edge closest to the question. */
+.ans-text{ flex:1 1 auto; max-width:100%; display:flex; align-items:center; justify-content:center; }
 
 .stage.in .ans{ animation:ansFade .35s ease both; }
 .stage.in .ans-in{ animation:ansPop .55s cubic-bezier(.2,.9,.3,1.3) both; }

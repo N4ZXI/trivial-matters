@@ -8,7 +8,7 @@ Android TV / Google TV devices). It plays like Samsung's "The Six": six question
 - Each category has **1,000** questions. Every question has one correct answer and three close wrong answers.
 - The six questions for a day are picked with a **seed based on the day of the year**, so the same six
   questions come back all day, every time you play. A new day gives a new set.
-- Up to **4 players** (default 1). All players get the same six questions, then a final scoreboard.
+- Up to **4 players** (default 1). Every player gets their own six questions, taken from the same daily seed (player 1 uses items 0-5 of the seeded shuffle, player 2 uses 6-11, player 3 uses 12-17, player 4 uses 18-23), then a final scoreboard.
 - Controls: **D-pad** = pick the answer shown up / down / left / right (press the arrow, it answers at once).
   **OK (center click)** on the question = pause menu (Continue / Quit to Menu). **Back** = pause.
 
@@ -38,8 +38,9 @@ The app shuffles the four answers for each question using the same daily seed.
 ## How the daily seed works
 
 `seed = dayOfYear * 2654435761 + hash(categoryId)` (32-bit). A seeded random generator shuffles the
-question list and the answer positions. Same day + same category = same six questions in the same
-positions. The title screen shows the current seed ("DAY 361 OF 2026").
+question list and the answer positions. Same day + same category = the same questions in the same
+positions for each player (player 1 gets the first six, player 2 the next six, and so on), so no two
+players in one game see the same question. The title screen shows the current seed ("DAY 361 OF 2026").
 
 ## Where the app gets data
 

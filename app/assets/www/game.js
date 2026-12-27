@@ -252,17 +252,20 @@
   }
 
   // Pick 6 questions and shuffle their 4 answers, all from (day of year + category).
-  // Same day + same category = same six questions in the same positions, every time.
-  function buildQuestions(pool, catId, date) {
+  // Same day + same category = same questions in the same positions, every time.
+  // Player 1 uses items 0-5 of the seeded shuffle, player 2 uses 6-11, player 3 uses 12-17,
+  // player 4 uses 18-23: every player gets other questions, from the same seed.
+  function buildQuestions(pool, catId, playerIdx, date) {
     var seed = (Math.imul(dayOfYear(date), 2654435761) + hashStr(catId)) >>> 0;
     var rng = mulberry32(seed);
     var idx = [];
     for (var i = 0; i < pool.length; i++) idx.push(i);
     shuffle(idx, rng);
     var out = [];
+    var start = (playerIdx || 0) * QUESTIONS_PER_GAME;
     var n = Math.min(QUESTIONS_PER_GAME, pool.length);
     for (var k = 0; k < n; k++) {
-      var item = pool[idx[k]];
+      var item = pool[idx[(start + k) % pool.length]];
       var opts = [{ text: String(item.answer).trim(), correct: true }];
       for (var w = 0; w < item.wrong.length && w < 3; w++) opts.push({ text: String(item.wrong[w]).trim(), correct: false });
       shuffle(opts, rng);
@@ -527,7 +530,8 @@
     setLoad('Loading ' + cat.name + ' from GitHub...', 0.05);
     getPool(cat).then(function (pool) {
       if (!pool || pool.length < QUESTIONS_PER_GAME) throw new Error('Not enough questions for ' + cat.name);
-      S.questions = buildQuestions(pool, cat.id);
+      S.pool = pool;
+      S.questions = [];
       S.results = [];
       for (var p = 0; p < S.players; p++) S.results.push({ score: 0, correct: 0, marks: [] });
       S.playerIdx = 0;
@@ -547,13 +551,14 @@
     S.answered = false;
     S.round = S.results[S.playerIdx];
     S.qIndex = 0;
+    S.questions = buildQuestions(S.pool, S.cat.id, S.playerIdx);
     var rs = $('scr-ready');
     rs.style.setProperty('--pc', PLAYER_COLORS[S.playerIdx]);
     $('ready-player').textContent = 'PLAYER ' + (S.playerIdx + 1);
     $('ready-title').textContent = S.playerIdx > 0 ? 'BACK FOR MORE' : 'GET READY';
     $('ready-cat').textContent = (S.cat.icon ? S.cat.icon + ' ' : '') + S.cat.name;
     $('ready-sub').textContent = QUESTIONS_PER_GAME + ' questions  \u2022  ' + QUESTION_TIME +
-      ' seconds each  \u2022  Same questions for every player  \u2022  Score: ' + S.round.score;
+      ' seconds each  \u2022  Each player gets their own six  \u2022  Score: ' + S.round.score;
     showScreen('ready');
     runReadyCountdown(3);
   }
